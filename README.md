@@ -43,7 +43,20 @@ Install the dependencies for `Agents/L3.py` from the repository root:
 python -m pip install -r Agents\requirements.txt
 ```
 
-The script also expects a local `helper.py` providing `get_openai_api_key`
-and the transaction parquet file referenced in the script. These files are not
-included in the repository. Generated chart code may require additional
-libraries.
+Set your OpenAI API key in your PowerShell session before running the script:
+
+```powershell
+$env:OPENAI_API_KEY = "your-api-key"
+```
+
+The included `data\Store_Sales_Price_Elasticity_Promotions_Data.parquet` contains
+fictional daily sales for three stores and four products in November 2021.
+Prices and sales are in US dollars; `sales` is the daily revenue for each
+store and product. Run the script from the repository root so the relative data
+path resolves:
+
+```powershell
+python Agents\L3.py
+```
+
+Generated chart code may require additional libraries.
