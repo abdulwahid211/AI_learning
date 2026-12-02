@@ -37,26 +37,36 @@ when they are needed.
 
 ### Agent experiment
 
-Install the dependencies for `Agents/L3.py` from the repository root:
+Run these commands from the repository root. They create a virtual environment
+in `.venv` (ignored by git) and install the dependencies for `Agents/L3.py`.
 
-```powershell
-python -m pip install -r Agents\requirements.txt
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r Agents/requirements.txt
+export OPENAI_API_KEY="your-api-key"
+python Agents/L3.py
 ```
 
-Set your OpenAI API key in your PowerShell session before running the script:
+**Windows (PowerShell)**
 
 ```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r Agents\requirements.txt
 $env:OPENAI_API_KEY = "your-api-key"
-```
-
-The included `data\Store_Sales_Price_Elasticity_Promotions_Data.parquet` contains
-fictional daily sales for three stores and four products in November 2021.
-Prices and sales are in US dollars; `sales` is the daily revenue for each
-store and product. Run the script from the repository root so the relative data
-path resolves:
-
-```powershell
 python Agents\L3.py
 ```
+
+In VS Code, select `.venv` as the interpreter with **Python: Select
+Interpreter** from the Command Palette.
+
+The included `data/Store_Sales_Price_Elasticity_Promotions_Data.parquet` contains
+fictional daily sales for three stores and four products in November 2021.
+Prices and sales are in US dollars; `sales` is the daily revenue for each
+store and product. The script finds it relative to its own location, so it can
+be run from any directory.
 
 Generated chart code may require additional libraries.

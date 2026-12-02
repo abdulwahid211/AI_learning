@@ -15,6 +15,8 @@
 # In[ ]:
 
 
+import os
+
 from openai import OpenAI
 import pandas as pd
 import json
@@ -33,9 +35,12 @@ from IPython.display import Markdown
 
 
 # initialize the OpenAI client
-client = OpenAI()
+client = OpenAI(
+    api_key=os.environ["GROQ_API_KEY"],
+    base_url="https://api.groq.com/openai/v1"
+)
 
-MODEL = "gpt-4o-mini"
+MODEL = "openai/gpt-oss-20b"
 
 
 # ## Defining the tools
@@ -50,7 +55,9 @@ MODEL = "gpt-4o-mini"
 
 
 # define the path to the transactional data
-TRANSACTION_DATA_FILE_PATH = 'data/Store_Sales_Price_Elasticity_Promotions_Data.parquet'
+from pathlib import Path
+# resolve relative to this file so the script works from any directory
+TRANSACTION_DATA_FILE_PATH = Path(__file__).resolve().parent.parent / 'data' / 'Store_Sales_Price_Elasticity_Promotions_Data.parquet'
 
 
 # This database lookup tool works using three steps. 
@@ -126,8 +133,8 @@ def lookup_sales_data(prompt: str) -> str:
 # In[ ]:
 
 
-example_data = lookup_sales_data("Show me all the sales for store 1320 on November 1st, 2021")
-print(example_data)
+# example_data = lookup_sales_data("Show me all the sales for store 1320 on November 1st, 2021")
+# print(example_data)
 
 
 # ### Tool 2: Data Analysis
@@ -168,8 +175,8 @@ def analyze_sales_data(prompt: str, data: str) -> str:
 # In[ ]:
 
 
-print(analyze_sales_data(prompt="what trends do you see in this data", 
-                         data=example_data))
+# print(analyze_sales_data(prompt="what trends do you see in this data", 
+#                          data=example_data))
 
 
 # ### Tool 3: Data Visualization
@@ -225,8 +232,8 @@ def extract_chart_config(data: str, visualization_goal: str) -> dict:
     
     try:
         # Extract axis and title info from response
-        content = response.choices[0].message.content
-        
+        content = response.choices[0].message.parsed
+
         # Return structured chart config
         return {
             "chart_type": content.chart_type,
@@ -292,15 +299,15 @@ def generate_visualization(data: str, visualization_goal: str) -> str:
 # In[ ]:
 
 
-code = generate_visualization(example_data, 
-                              "A bar chart of sales by product SKU. Put the product SKU on the x-axis and the sales on the y-axis.")
-print(code)
+# code = generate_visualization(example_data, 
+#                               "A bar chart of sales by product SKU. Put the product SKU on the x-axis and the sales on the y-axis.")
+# print(code)
 
 
 # In[ ]:
 
 
-exec(code)
+# exec(code)
 
 
 # ## Defining the Router
