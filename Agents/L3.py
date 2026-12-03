@@ -16,6 +16,7 @@
 
 
 import os
+from pathlib import Path
 
 from openai import OpenAI
 import pandas as pd
@@ -23,6 +24,25 @@ import json
 import duckdb
 from pydantic import BaseModel, Field
 from IPython.display import Markdown
+
+
+def load_dotenv():
+    """Load simple KEY=VALUE entries from a neighboring .env file."""
+    env_file = Path(__file__).with_name(".env")
+    if not env_file.is_file():
+        return
+
+    for line in env_file.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key, value = key.strip(), value.strip()
+        if key:
+            os.environ.setdefault(key, value.strip("\"'"))
+
+
+load_dotenv()
 
 # <p style="background-color:#fff6ff; padding:15px; border-width:3px; border-color:#efe6ef; border-style:solid; border-radius:6px"> 💻 &nbsp; <b>Access the <code>requirements.txt</code> file:</b> 1) click on the <em>"File"</em> option on the top menu of the notebook and then 2) click on <em>"Open"</em>. For more help, please see the <em>"Appendix – Tips, Help, and Download"</em> Lesson.</p>
 
